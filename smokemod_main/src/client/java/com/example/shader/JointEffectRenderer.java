@@ -32,7 +32,10 @@ public final class JointEffectRenderer {
     private float animationSeconds;
     private long lastMouseNanos;
 
-    public JointEffectRenderer(FadingEffect strength, FadingEffect curedStrength) {
+    private final FadingEffect opium;
+
+    public JointEffectRenderer(FadingEffect strength, FadingEffect curedStrength, FadingEffect opium) {
+        this.opium = opium;
         this.strength = strength;
         this.curedStrength = curedStrength;
     }
@@ -59,7 +62,7 @@ public final class JointEffectRenderer {
             lastPerspective = client.options.getPerspective();
         }
         if (!canControlCamera()) resetMotion();
-        if (combinedStrength() > 0.001f) animationSeconds += seconds;
+        if (Math.max(combinedStrength(), opium.value()) > 0.001f) animationSeconds += seconds;
         else {
             animationSeconds = 0.0f;
             resetMotion();
@@ -90,7 +93,7 @@ public final class JointEffectRenderer {
 
     public void render(float tickDelta) {
         if (processor == null || client.world == null || client.player == null
-                || !client.player.isAlive() || combinedStrength() <= 0.001f) {
+                || !client.player.isAlive() || Math.max(combinedStrength(), opium.value()) <= 0.001f) {
             historyValid = false;
             return;
         }
@@ -123,6 +126,7 @@ public final class JointEffectRenderer {
         float historyWeight = motion > 0.015f
                 ? (float) Math.pow(0.3f * value * motion, seconds * 60.0f) : 0.0f;
         ShaderManager.setUniform(processor, "Strength", value);
+        ShaderManager.setUniform(processor, "Opium", opium.value());
         ShaderManager.setUniform(processor, "CuredStrength", curedStrength.value());
         ShaderManager.setUniform(processor, "EffectTime", animationSeconds);
         ShaderManager.setUniform(processor, "HistoryWeight", Math.min(0.96f, historyWeight));

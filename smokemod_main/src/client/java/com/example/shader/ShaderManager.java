@@ -18,7 +18,12 @@ public class ShaderManager implements SimpleSynchronousResourceReloadListener {
     private final FadingEffect desaturation = new FadingEffect(0.2f, 0.02f);
     private final FadingEffect joint = new FadingEffect(JointItem.EFFECT_FADE_IN, JointItem.EFFECT_FADE_OUT);
     private final FadingEffect curedJoint = new FadingEffect(CuredJointItem.EFFECT_FADE_IN, CuredJointItem.EFFECT_FADE_OUT);
-    private final JointEffectRenderer jointRenderer = new JointEffectRenderer(joint, curedJoint);
+    private final FadingEffect opium = new FadingEffect(0.16f, 0.01f);
+    private final JointEffectRenderer jointRenderer = new JointEffectRenderer(joint, curedJoint, opium);
+
+    public void setOpiumParams(float value, float in, float out) {
+        opium.setTarget(value, in, out);
+    }
     private PostEffectProcessor shaderEffect;
     private long lastUpdateNanos;
     private int width;
@@ -56,6 +61,8 @@ public class ShaderManager implements SimpleSynchronousResourceReloadListener {
         desaturation.update(seconds);
         joint.update(seconds);
         curedJoint.update(seconds);
+        opium.update(seconds);
+        OpiumWorldEffect.update(opium.value(), seconds);
         jointRenderer.update(seconds);
     }
 
@@ -104,6 +111,7 @@ public class ShaderManager implements SimpleSynchronousResourceReloadListener {
         desaturation.clearTarget();
         joint.clearTarget();
         curedJoint.clearTarget();
+        opium.clearTarget();
         blur = distortion = 0.0f;
     }
 
@@ -135,6 +143,8 @@ public class ShaderManager implements SimpleSynchronousResourceReloadListener {
         desaturation.reset();
         joint.reset();
         curedJoint.reset();
+        opium.reset();
+        OpiumWorldEffect.update(0, 0);
         jointRenderer.reset();
         lastUpdateNanos = 0;
     }

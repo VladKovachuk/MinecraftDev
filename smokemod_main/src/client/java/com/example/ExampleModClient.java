@@ -152,7 +152,10 @@ public class ExampleModClient implements ClientModInitializer {
 									case DISTORTION:
 										shaderManager.setDistortion(data.value);
 										break;
-									case CURED_JOINT:
+										case OPIUM:
+											shaderManager.setOpiumParams(data.value, data.fadeIn, data.fadeOut);
+											break;
+										case CURED_JOINT:
 										shaderManager.setCuredJointParams(data.value, data.fadeIn, data.fadeOut);
 										break;
 									case JOINT:

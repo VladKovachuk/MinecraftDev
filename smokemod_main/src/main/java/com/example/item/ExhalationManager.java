@@ -15,6 +15,7 @@ public class ExhalationManager {
     private static class ExhalationTask {
         final ServerPlayerEntity player;
         int ticksRemaining;
+        int particlesPerTick = 1;
 
         ExhalationTask(ServerPlayerEntity player, int durationTicks) {
             this.player = player;
@@ -31,6 +32,13 @@ public class ExhalationManager {
     public static void startExhalation(ServerPlayerEntity player) {
         // 60 тиков = 3 секунды
         ACTIVE_TASKS.add(new ExhalationTask(player, 15));
+    }
+
+    public static void startDenseExhalation(ServerPlayerEntity player) {
+        ACTIVE_TASKS.removeIf(task -> task.player == player);
+        ExhalationTask task = new ExhalationTask(player, 40);
+        task.particlesPerTick = 5;
+        ACTIVE_TASKS.add(task);
     }
 
     public static void register() {
@@ -55,7 +63,7 @@ public class ExhalationManager {
                     // Разлёт позиции — почти убираем (0.02), чтобы струя вылетала тонкой из рта
                     double posSpread = 0.02;
                     // Спавним 2 частицы за один тик (в два раза больше дыма)
-                    for (int i = 0; i < 1; i++) {
+                    for (int i = 0; i < task.particlesPerTick; i++) {
                         // Важно пересчитывать разлёт и смещение для КАЖДОЙ частицы в цикле,
                         // чтобы они не летели идеально в одной точке друг в друге.
                         double curOffsetX = (serverWorld.random.nextDouble() - 0.5) * posSpread;
@@ -70,7 +78,9 @@ public class ExhalationManager {
                         double pVy = look.y * forwardSpeed + (serverWorld.random.nextDouble() - 0.5) * velSpread;
                         double pVz = look.z * forwardSpeed + (serverWorld.random.nextDouble() - 0.5) * velSpread;
 
-                        serverWorld.spawnParticles(ExampleMod.CIGARETTE_CLOUD, pX, pY, pZ, 0, pVx, pVy, pVz, 1.0);
+                        serverWorld.spawnParticles(task.particlesPerTick > 1
+                                ? net.minecraft.particle.ParticleTypes.CAMPFIRE_COSY_SMOKE
+                                : ExampleMod.CIGARETTE_CLOUD, pX, pY, pZ, 0, pVx, pVy, pVz, 1.0);
                     }
                 }
 

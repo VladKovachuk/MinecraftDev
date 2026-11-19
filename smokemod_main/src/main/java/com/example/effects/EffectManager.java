@@ -28,6 +28,7 @@ public class EffectManager {
     /** Типы эффектов */
     public enum EffectType {
         DESATURATION,  // Серость мира
+        OPIUM,
         BLUR,          // Размытие
         DISTORTION,    // Искажение
         JOINT,         // Насыщенность, инерция камеры и motion blur

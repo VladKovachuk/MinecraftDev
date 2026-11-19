@@ -3,6 +3,7 @@
 uniform sampler2D DiffuseSampler;
 uniform vec2 InSize;
 uniform float Strength;
+uniform float Opium;
 uniform float CuredStrength;
 uniform float EffectTime;
 in vec2 texCoord;
@@ -59,7 +60,8 @@ vec2 distortedUv(vec2 uv, float strength) {
 void main() {
     float strength = clamp(Strength, 0.0, 1.0);
     float cured = clamp(CuredStrength, 0.0, 1.0);
-    vec3 color = texture(DiffuseSampler, distortedUv(texCoord, cured)).rgb;
+    vec2 uv = distortedUv(texCoord, cured);
+    vec3 color = texture(DiffuseSampler, clamp(uv, 0.5/InSize, 1.0-0.5/InSize)).rgb;
     // DrugCannabis.superSaturationHallucinationStrength: clamp(value / 0.5) * 0.3.
     float intensification = clamp(strength / 0.5, 0.0, 1.0) * 0.3;
     color = mix(color, getIntensifiedColor(color), intensification);

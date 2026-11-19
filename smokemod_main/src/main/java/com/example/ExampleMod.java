@@ -79,6 +79,8 @@ public class ExampleMod implements ModInitializer {
 	// Предмет джоинта (аналог сигареты, своя модель и текстура)
 	public static final Item JOINT = new JointItem(new Item.Settings().maxDamage(100));
 	public static final Item CURED_JOINT = new CuredJointItem(new Item.Settings().maxDamage(100));
+	public static final Item SMOKING_PIPE = new com.example.item.SmokingPipeItem(new Item.Settings().maxCount(1), false);
+	public static final Item OPIUM_PIPE = new com.example.item.SmokingPipeItem(new Item.Settings().maxDamage(5), true);
 
 	// Блок культуры табака (5 стадий, стадии 3-4 двублочные)
 	public static final TobaccoCropBlock TOBACCO_CROP = new TobaccoCropBlock(
@@ -184,6 +186,8 @@ public class ExampleMod implements ModInitializer {
 				ItemStack litCuredJoint = new ItemStack(CURED_JOINT);
 				litCuredJoint.getOrCreateNbt().putBoolean("lit", true);
 				entries.add(litCuredJoint);
+				entries.add(SMOKING_PIPE);
+				entries.add(OPIUM_PIPE);
 
 				entries.add(TOBACCO_SEEDS);
 				entries.add(CANNABIS_SEEDS);
@@ -232,6 +236,8 @@ public class ExampleMod implements ModInitializer {
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "filtered_cigarette"), FILTERED_CIGARETTE);
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "joint"), JOINT);
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "cured_joint"), CURED_JOINT);
+		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "smoking_pipe"), SMOKING_PIPE);
+		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "opium_pipe"), OPIUM_PIPE);
 		Registry.register(Registries.BLOCK, Identifier.of(MOD_ID, "tobacco_crop"), TOBACCO_CROP);
 		Registry.register(Registries.BLOCK, Identifier.of(MOD_ID, "drying_table"), DRYING_TABLE);
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "drying_table"), DRYING_TABLE_ITEM);
