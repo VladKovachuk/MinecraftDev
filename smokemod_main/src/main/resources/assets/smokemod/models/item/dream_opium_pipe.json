@@ -1,0 +1,8 @@
+{
+  "parent": "smokemod:item/opium_pipe",
+  "textures": {
+    "0": "smokemod:item/dream_opium_pipe",
+    "opium": "smokemod:item/dream_opium",
+    "particle": "smokemod:item/dream_opium"
+  }
+}

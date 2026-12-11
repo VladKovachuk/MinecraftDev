@@ -20,6 +20,25 @@ import net.minecraft.util.math.Box;
 
 public final class CookpotRegressionTest implements FabricGameTest {
     @GameTest(templateName = EMPTY_STRUCTURE)
+    public void dreamBatchConsumesExactIngredients(TestContext context) {
+        var pot = ready(Items.COAL);
+        pot.setStack(5, new ItemStack(ExampleMod.REFINED_OPIUM));
+        pot.setStack(2, new ItemStack(Items.BONE_MEAL, 5));
+        pot.setStack(3, new ItemStack(Items.SUGAR, 4));
+        pot.setStack(4, new ItemStack(Items.PAPER, 2));
+        advance(pot, 1200, true);
+        check(pot.getStack(5).isOf(ExampleMod.REFINED_OPIUM), "Incomplete recipe must preserve base");
+        pot.setStack(4, new ItemStack(Items.PAPER, 4));
+        advance(pot, 1200, true);
+        check(pot.getStack(5).isOf(ExampleMod.REFINED_DREAM_OPIUM), "Dream opium must replace base");
+        for (int slot = 2; slot <= 4; slot++) check(pot.getStack(slot).getCount() == 1, "Wrong ingredient consumption");
+        var table = new DryingTableBlockEntity(BlockPos.ORIGIN, ExampleMod.DRYING_TABLE.getDefaultState());
+        table.setStack(1, pot.removeStack(5));
+        for (int i = 0; i < DryingTableBlockEntity.DRYING_TICKS; i++) table.tickDrying();
+        check(table.getStack(1).isOf(ExampleMod.DREAM_OPIUM), "Drying must yield pipe-ready dream opium");
+        context.complete();
+    }
+    @GameTest(templateName = EMPTY_STRUCTURE)
     public void batchPauseReloadAndBothCoals(TestContext context) {
         for (Item coal : new Item[]{Items.COAL, Items.CHARCOAL}) {
             CookpotBlockEntity pot = ready(coal);
@@ -91,7 +110,8 @@ public final class CookpotRegressionTest implements FabricGameTest {
             check(!handler.slots.get(i).canInsert(new ItemStack(Items.DIRT)), "Reject invalid ingredients");
         }
         check(!handler.slots.get(1).canInsert(new ItemStack(Items.BUCKET))
-                && !handler.slots.get(5).canInsert(new ItemStack(ExampleMod.REFINED_OPIUM)), "Output slots are extraction only");
+                && handler.slots.get(5).canInsert(new ItemStack(ExampleMod.REFINED_OPIUM))
+                && !handler.slots.get(5).canInsert(new ItemStack(ExampleMod.OPIUM)), "Only refined opium may enter the center slot");
         pot.tickCooking(false);
         handler.quickMove(player.player, 1);
         check(pot.getStack(1).isEmpty() && player.count(Items.BUCKET) == 1, "Shift-click returns the empty bucket");

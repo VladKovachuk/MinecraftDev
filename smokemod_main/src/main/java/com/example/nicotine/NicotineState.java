@@ -7,6 +7,8 @@ import net.minecraft.world.PersistentStateManager;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -19,6 +21,7 @@ public class NicotineState extends PersistentState {
 
     /** UUID игрока → уровень никотина (0–100) */
     private final Map<UUID, Integer> levels = new HashMap<>();
+    private final Set<UUID> activated = new HashSet<>();
 
     // -----------------------------------------------------------------------
     // Чтение из NBT (вызывается при загрузке мира)
@@ -32,6 +35,13 @@ public class NicotineState extends PersistentState {
                 UUID uuid = UUID.fromString(key);
                 int level = data.getInt(key);
                 state.levels.put(uuid, level);
+                // Older saves have no activation data. A depleted level means smoking
+                // or decay had already started in that world.
+                if (nbt.contains("active")) {
+                    if (nbt.getCompound("active").getBoolean(key)) state.activated.add(uuid);
+                } else if (level < 100) {
+                    state.activated.add(uuid);
+                }
                 com.example.ExampleMod.LOGGER.info("NicotineState: Loaded player {} with level {}", uuid, level);
             } catch (IllegalArgumentException ignored) {
                 // Пропускаем некорректные UUID (не должно происходить)
@@ -49,6 +59,9 @@ public class NicotineState extends PersistentState {
         NbtCompound data = new NbtCompound();
         levels.forEach((uuid, level) -> data.putInt(uuid.toString(), level));
         nbt.put("players", data);
+        NbtCompound activeData = new NbtCompound();
+        activated.forEach(uuid -> activeData.putBoolean(uuid.toString(), true));
+        nbt.put("active", activeData);
         return nbt;
     }
 
@@ -67,6 +80,14 @@ public class NicotineState extends PersistentState {
 
     public boolean hasPlayer(UUID uuid) {
         return levels.containsKey(uuid);
+    }
+
+    public boolean isActivated(UUID uuid) {
+        return activated.contains(uuid);
+    }
+
+    public void activate(UUID uuid) {
+        if (activated.add(uuid)) markDirty();
     }
 
     // -----------------------------------------------------------------------

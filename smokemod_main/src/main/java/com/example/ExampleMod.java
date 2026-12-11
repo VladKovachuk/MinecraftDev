@@ -23,6 +23,7 @@ import com.example.item.FilteredCigaretteItem;
 import com.example.item.JointItem;
 import com.example.item.CuredJointItem;
 import com.example.nicotine.NicotineManager;
+import com.example.nicotine.DrugCraving;
 import com.example.worldgen.TobaccoPatchFeature;
 import com.example.worldgen.TobaccoWorldGen;
 import net.fabricmc.api.ModInitializer;
@@ -71,6 +72,7 @@ public class ExampleMod implements ModInitializer {
 
 	// Предмет сигареты
 	// maxDamage(100) = максимальная прочность 100 (5 использований по 20% каждое)
+	public static final Item CIGAR = new com.example.item.CigarItem(new Item.Settings().maxDamage(6));
 	public static final Item CIGARETTE = new CigaretteItem(new Item.Settings().maxDamage(100));
 
 	// Сигарета с фильтром — без эффекта серости
@@ -81,6 +83,9 @@ public class ExampleMod implements ModInitializer {
 	public static final Item CURED_JOINT = new CuredJointItem(new Item.Settings().maxDamage(100));
 	public static final Item SMOKING_PIPE = new com.example.item.SmokingPipeItem(new Item.Settings().maxCount(1), false);
 	public static final Item OPIUM_PIPE = new com.example.item.SmokingPipeItem(new Item.Settings().maxDamage(5), true);
+	public static final Item REFINED_DREAM_OPIUM = new Item(new Item.Settings());
+	public static final Item DREAM_OPIUM = new Item(new Item.Settings());
+	public static final Item DREAM_OPIUM_PIPE = new com.example.item.SmokingPipeItem(new Item.Settings().maxDamage(5), true);
 
 	// Блок культуры табака (5 стадий, стадии 3-4 двублочные)
 	public static final TobaccoCropBlock TOBACCO_CROP = new TobaccoCropBlock(
@@ -159,6 +164,7 @@ public class ExampleMod implements ModInitializer {
 
 	// Кастомная частица дыма для сигареты
 	public static final DefaultParticleType CIGARETTE_CLOUD = FabricParticleTypes.simple();
+	public static final DefaultParticleType PIPE_SMOKE = FabricParticleTypes.simple();
 
 	// Кастомная вкладка в креативе
 	public static final ItemGroup SMOKEMOD_GROUP = FabricItemGroup.builder()
@@ -166,6 +172,7 @@ public class ExampleMod implements ModInitializer {
 			.displayName(Text.translatable("itemGroup.smokemod.main"))
 			.entries((context, entries) -> {
 				entries.add(CIGARETTE);
+				entries.add(CIGAR);
 
 				ItemStack litCigarette = new ItemStack(CIGARETTE);
 				litCigarette.getOrCreateNbt().putBoolean("lit", true);
@@ -188,6 +195,9 @@ public class ExampleMod implements ModInitializer {
 				entries.add(litCuredJoint);
 				entries.add(SMOKING_PIPE);
 				entries.add(OPIUM_PIPE);
+				entries.add(REFINED_DREAM_OPIUM);
+				entries.add(DREAM_OPIUM);
+				entries.add(DREAM_OPIUM_PIPE);
 
 				entries.add(TOBACCO_SEEDS);
 				entries.add(CANNABIS_SEEDS);
@@ -231,13 +241,18 @@ public class ExampleMod implements ModInitializer {
 
 		// Регистрация кастомной частицы
 		Registry.register(Registries.PARTICLE_TYPE, Identifier.of(MOD_ID, "cigarette_cloud"), CIGARETTE_CLOUD);
+		Registry.register(Registries.PARTICLE_TYPE, Identifier.of(MOD_ID, "pipe_smoke"), PIPE_SMOKE);
 
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "cigarette"), CIGARETTE);
+		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "cigar"), CIGAR);
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "filtered_cigarette"), FILTERED_CIGARETTE);
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "joint"), JOINT);
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "cured_joint"), CURED_JOINT);
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "smoking_pipe"), SMOKING_PIPE);
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "opium_pipe"), OPIUM_PIPE);
+		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "refined_dream_opium"), REFINED_DREAM_OPIUM);
+		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "dream_opium"), DREAM_OPIUM);
+		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "dream_opium_pipe"), DREAM_OPIUM_PIPE);
 		Registry.register(Registries.BLOCK, Identifier.of(MOD_ID, "tobacco_crop"), TOBACCO_CROP);
 		Registry.register(Registries.BLOCK, Identifier.of(MOD_ID, "drying_table"), DRYING_TABLE);
 		Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "drying_table"), DRYING_TABLE_ITEM);
@@ -317,8 +332,10 @@ public class ExampleMod implements ModInitializer {
 
 		// Система никотина (лёгких)
 		NicotineManager.register();
+		DrugCraving.register();
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			NicotineManager.onPlayerJoin(handler.player);
+			DrugCraving.sync(handler.player);
 		});
 
 		// Система эффектов

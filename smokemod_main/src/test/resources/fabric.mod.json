@@ -10,7 +10,7 @@
       "com.example.block.entity.JarRegressionTest",
       "com.example.effects.SmokingEffectGameTest",
       "com.example.block.entity.CookpotRegressionTest",
-      "com.example.item.SmokingPipeGameTest"
+      "com.example.item.SmokingPipeGameTest", "com.example.item.CigarGameTest"
     ]
   }
 }

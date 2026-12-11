@@ -1,0 +1,1383 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "cigar_stage_5",
+  "parent": "",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 32,
+    "height": 32
+  },
+  "elements": [
+    {
+      "name": "Tobacco wrapper",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2,
+        7.25,
+        6.75
+      ],
+      "to": [
+        6.1,
+        8.75,
+        9.25
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            5.46667,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            21.2,
+            6,
+            24.8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            5.46667,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            21.2,
+            6,
+            24.8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5.46667,
+            4
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            5.46667,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b6fc4db2-5a33-63c3-e237-ed96a0f37d05"
+    },
+    {
+      "name": "Upper rounded edge",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2,
+        8.75,
+        7.25
+      ],
+      "to": [
+        6.1,
+        9.25,
+        8.75
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            5.46667,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1.2,
+            20,
+            4.8,
+            21.2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            5.46667,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1.2,
+            20,
+            4.8,
+            21.2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5.46667,
+            4
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            5.46667,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "4b59be63-7f54-5803-5d8c-06da3493f2e6"
+    },
+    {
+      "name": "Lower rounded edge",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2,
+        6.75,
+        7.25
+      ],
+      "to": [
+        6.1,
+        7.25,
+        8.75
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            5.46667,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1.2,
+            24.8,
+            4.8,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            5.46667,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1.2,
+            24.8,
+            4.8,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5.46667,
+            4
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            5.46667,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "563dfe9e-2c41-17e8-920a-b72234439495"
+    },
+    {
+      "name": "Rounded mouth cap",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.5,
+        7.25,
+        7.25
+      ],
+      "to": [
+        2,
+        8.75,
+        8.75
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1.2,
+            21.2,
+            4.8,
+            24.8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1.2,
+            21.2,
+            4.8,
+            24.8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            16,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "da350dab-07cd-f2d8-0c4d-f076646ae78c"
+    },
+    {
+      "name": "Paper band",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4,
+        7.1875,
+        6.6875
+      ],
+      "to": [
+        6,
+        8.8125,
+        9.3125
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "600e15a4-4007-dcb8-db04-d16bcbbc8a6c"
+    },
+    {
+      "name": "Paper band top",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4,
+        8.8125,
+        7.1875
+      ],
+      "to": [
+        6,
+        9.3125,
+        8.8125
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "afa7a512-5435-6278-caa9-809b08fa126c"
+    },
+    {
+      "name": "Paper band bottom",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4,
+        6.6875,
+        7.1875
+      ],
+      "to": [
+        6,
+        7.1875,
+        8.8125
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10,
+            20,
+            14,
+            23
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "cff04b49-f86b-4d81-34d5-9d1ce5b06fc5"
+    },
+    {
+      "name": "Charred wrapper 1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.1,
+        7.25,
+        6.75
+      ],
+      "to": [
+        6.4,
+        8.75,
+        9.25
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ed7fd030-bf38-b525-f627-87a7cfa77557"
+    },
+    {
+      "name": "Charred wrapper 2",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.1,
+        8.75,
+        7.25
+      ],
+      "to": [
+        6.4,
+        9.25,
+        8.75
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "09b1252c-e5f3-6110-e856-8815f6c576c5"
+    },
+    {
+      "name": "Charred wrapper 3",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.1,
+        6.75,
+        7.25
+      ],
+      "to": [
+        6.4,
+        7.25,
+        8.75
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            18,
+            28,
+            22
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "4116bd35-9a77-17ed-296f-664ab9abab62"
+    },
+    {
+      "name": "Ash and embers 1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.4,
+        7.25,
+        6.75
+      ],
+      "to": [
+        8.4,
+        8.75,
+        9.25
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            9.6,
+            28,
+            14.4
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "fbce43d9-dba0-4ed9-5ae4-dbf2dacfe6a5"
+    },
+    {
+      "name": "Ash and embers 2",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.4,
+        8.75,
+        7.25
+      ],
+      "to": [
+        8.4,
+        9.25,
+        8.75
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21.6,
+            8,
+            26.4,
+            9.6
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e05fd457-a042-0a68-c86f-05e054f0b53a"
+    },
+    {
+      "name": "Ash and embers 3",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.4,
+        6.75,
+        7.25
+      ],
+      "to": [
+        8.4,
+        7.25,
+        8.75
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21.6,
+            14.4,
+            26.4,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            0,
+            28,
+            8
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9d6c0015-6383-3270-3d36-af2085a54ebf"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Cigar stage 5",
+      "uuid": "1ea1f53f-e164-e0df-7e1e-9f2d823d9fa9",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "1ea1f53f-e164-e0df-7e1e-9f2d823d9fa9",
+      "isOpen": true,
+      "children": [
+        "b6fc4db2-5a33-63c3-e237-ed96a0f37d05",
+        "4b59be63-7f54-5803-5d8c-06da3493f2e6",
+        "563dfe9e-2c41-17e8-920a-b72234439495",
+        "da350dab-07cd-f2d8-0c4d-f076646ae78c",
+        "600e15a4-4007-dcb8-db04-d16bcbbc8a6c",
+        "afa7a512-5435-6278-caa9-809b08fa126c",
+        "cff04b49-f86b-4d81-34d5-9d1ce5b06fc5",
+        "ed7fd030-bf38-b525-f627-87a7cfa77557",
+        "09b1252c-e5f3-6110-e856-8815f6c576c5",
+        "4116bd35-9a77-17ed-296f-664ab9abab62",
+        "fbce43d9-dba0-4ed9-5ae4-dbf2dacfe6a5",
+        "e05fd457-a042-0a68-c86f-05e054f0b53a",
+        "9d6c0015-6383-3270-3d36-af2085a54ebf"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "cigar.png",
+      "relative_path": "../../../src/main/resources/assets/smokemod/textures/item/cigar_stage_5.png",
+      "folder": "item",
+      "namespace": "smokemod",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 32,
+      "height": 32,
+      "uv_width": 32,
+      "uv_height": 32,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "102ef552-e7c8-ec90-e23a-4c6abef87171",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADWElEQVR4AdSWTUhUURTHT3dGGx3HD+xDsclqCrIUKguKNhGFVBCCm4IQ2rhy0a6Fi2glQbTJlTsl+lgErQJbBhGY4kIrsFEnHVMGJkeHUUebXvd/Z+7zvuedNzWOQsP7zT33/z/33vPOZWDYvUvHjJ47Z4znnRdNulsbDSA9xHak13aq3lDpuHvbAI+7uwzwsu+JAVpvXjOAmouY7a/cTcFwnH7GVuh7eFFAmY/0fGXFGWVjkN6Gkl/EsExu5nRQ/YEKAqR8sE6ZijASjREYH58kEP4RJXCr7SoBkaR8iQIwx2boRLYiBsciokvILSQsEkuSJFBbSkYqRWUlLkqup0wd/i5+6gS/qs/TcYvHZcuDtwToAkAXALoALMl8wiq8bj6kn8m5ZZIEeax66QyiveXFlM2TOf8ysmybqQcd4Z0BcmPVk5oc8ZYAXQDoAkAXgMyTI3PaTHrRpTXRGbkIo/QQbwW2kPhFbhejUGSVgpEVquRXIrF7Bj8JmgTruGR55sLTBD4NjhAI+PcQ8JW6CViS+YRxzKfaW0RDU3HCAVO8INPgAbyJTIF86vgMD4+SDt0iSwFIsB90eJ+HgM6Dlo0OT5R6Tiey2abO0G5zlgnUItAJkLFI9aSmG3tXq6lzxCusR/6YGHVfzONK/wwb6nxUU+4RnG+ophtna+j4wQqxRvWQc7LWR3KdSNB8ybd/3e6l+zOVmoy0JK4Am36djVOVr0ioodkESeyeSMh8wcuEmwa8Pa6hrT9Bz64kN/lSEAVggs3UIqAdqvMS0Hnwc4FrQM6Ld0sYtJgFwLUfJLug86Blo7m5iVTmz10Wc10++xZdJpX4+m8aDC1aNOnrPPumoQ/vyQl7vqUDdnMn5gUvIOkuJifsL1XwAsLxNXJiUwEprrTw37wKNC5bnt6+LvKnSgWILeYWJuw6PzwQqCUwGlwgAM2+59hAP3U8vCBAbPfznYsreDPwhZ6+GqHWlhOO+/Q++EjAKSlQQuSEfa0owC7q5o0t7aasxqaYZ2AW4Od/z9GFGf4fUbcX2r4tV/B2aJ6ajlYJcPcAmq4ItB/ovHw15uIrB3gRKtC4bHnUtquxJSmPiXkFudZu2xXkOlj10X6galuN/7oDatvVeMcK+G+vIFeH/gAAAP//6z8x1wAAAAZJREFUAwCOfiuRFPOxhwAAAABJRU5ErkJggg==",
+      "path": "C:\\Users\\MrUser\\Desktop\\MinecraftDev\\smokemod_main\\art\\cigar\\cigar.png"
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        -12,
+        74,
+        0
+      ],
+      "translation": [
+        -0.18,
+        -0.25,
+        -1.25
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -12,
+        74,
+        -180
+      ],
+      "translation": [
+        -0.18,
+        -0.25,
+        -1.25
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        32,
+        52,
+        -12
+      ],
+      "translation": [
+        -3.75,
+        2.75,
+        1
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        51,
+        54,
+        146
+      ],
+      "translation": [
+        -3.75,
+        2.75,
+        1
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "gui": {
+      "rotation": [
+        136,
+        18,
+        46
+      ],
+      "translation": [
+        2.5,
+        -1.25,
+        0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "head": {
+      "rotation": [
+        5,
+        63,
+        0
+      ],
+      "translation": [
+        2.75,
+        -3.75,
+        -8.75
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "fixed": {
+      "translation": [
+        3,
+        0,
+        0
+      ]
+    },
+    "on_shelf": {
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "scale": [
+        2,
+        2,
+        2
+      ]
+    }
+  }
+}

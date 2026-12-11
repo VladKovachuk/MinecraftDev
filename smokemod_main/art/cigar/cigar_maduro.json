@@ -1,0 +1,162 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "smokemod:item/cigar_maduro"
+	},
+	"elements": [
+		{
+			"name": "Dark leaf wrapper",
+			"from": [3.25, 7, 6.25],
+			"to": [13, 9, 9.75],
+			"faces": {
+				"north": {"uv": [0, 6, 8, 8], "texture": "#0"},
+				"east": {"uv": [0, 10.85714, 4, 13.14286], "texture": "#0"},
+				"south": {"uv": [0, 2, 8, 4], "texture": "#0"},
+				"west": {"uv": [0, 10.85714, 4, 13.14286], "texture": "#0"},
+				"up": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"down": {"uv": [0, 4, 8, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Upper shoulder",
+			"from": [3.25, 9, 7],
+			"to": [13, 9.75, 9],
+			"faces": {
+				"north": {"uv": [0, 6, 8, 8], "texture": "#0"},
+				"east": {"uv": [0.85714, 10, 3.14286, 10.85714], "texture": "#0"},
+				"south": {"uv": [0, 2, 8, 4], "texture": "#0"},
+				"west": {"uv": [0.85714, 10, 3.14286, 10.85714], "texture": "#0"},
+				"up": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"down": {"uv": [0, 4, 8, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Lower shoulder",
+			"from": [3.25, 6.25, 7],
+			"to": [13, 7, 9],
+			"faces": {
+				"north": {"uv": [0, 6, 8, 8], "texture": "#0"},
+				"east": {"uv": [0.85714, 13.14286, 3.14286, 14], "texture": "#0"},
+				"south": {"uv": [0, 2, 8, 4], "texture": "#0"},
+				"west": {"uv": [0.85714, 13.14286, 3.14286, 14], "texture": "#0"},
+				"up": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"down": {"uv": [0, 4, 8, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Tapered cap",
+			"from": [2.5, 7, 7],
+			"to": [3.25, 9, 9],
+			"faces": {
+				"north": {"uv": [0, 6, 8, 8], "texture": "#0"},
+				"east": {"uv": [0.85714, 10.85714, 3.14286, 13.14286], "texture": "#0"},
+				"south": {"uv": [0, 2, 8, 4], "texture": "#0"},
+				"west": {"uv": [0.85714, 10.85714, 3.14286, 13.14286], "texture": "#0"},
+				"up": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"down": {"uv": [0, 4, 8, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Cap tip",
+			"from": [2.25, 7.5, 7.5],
+			"to": [2.5, 8.5, 8.5],
+			"faces": {
+				"north": {"uv": [0, 6, 8, 8], "texture": "#0"},
+				"east": {"uv": [1.42857, 11.42857, 2.57143, 12.57143], "texture": "#0"},
+				"south": {"uv": [0, 2, 8, 4], "texture": "#0"},
+				"west": {"uv": [1.42857, 11.42857, 2.57143, 12.57143], "texture": "#0"},
+				"up": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"down": {"uv": [0, 4, 8, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Cream label",
+			"from": [5, 6.9375, 6.1875],
+			"to": [7.5, 9.0625, 9.8125],
+			"faces": {
+				"north": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"east": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"south": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"west": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"up": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"down": {"uv": [6, 10, 9, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Cream label upper",
+			"from": [5, 9.0625, 6.9375],
+			"to": [7.5, 9.8125, 9.0625],
+			"faces": {
+				"north": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"east": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"south": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"west": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"up": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"down": {"uv": [6, 10, 9, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Cream label lower",
+			"from": [5, 6.1875, 6.9375],
+			"to": [7.5, 6.9375, 9.0625],
+			"faces": {
+				"north": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"east": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"south": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"west": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"up": {"uv": [6, 10, 9, 14], "texture": "#0"},
+				"down": {"uv": [6, 10, 9, 14], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, -80, 0],
+			"translation": [0, 2, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, -80, 0],
+			"translation": [0, 2, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, -55, 8],
+			"translation": [1, 2, 1],
+			"scale": [0.65, 0.65, 0.65]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, -55, 8],
+			"translation": [1, 2, 1],
+			"scale": [0.65, 0.65, 0.65]
+		},
+		"ground": {
+			"translation": [0, 2, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"gui": {
+			"rotation": [20, -25, 35],
+			"scale": [1.15, 1.15, 1.15]
+		},
+		"head": {
+			"rotation": [0, 65, 4],
+			"translation": [0, -2, -7],
+			"scale": [0.55, 0.55, 0.55]
+		},
+		"fixed": {
+			"rotation": [0, 0, 35],
+			"scale": [0.9, 0.9, 0.9]
+		}
+	},
+	"groups": [
+		{
+			"name": "Maduro cigar",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5, 6, 7]
+		}
+	]
+}

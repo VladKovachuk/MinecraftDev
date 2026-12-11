@@ -1,5 +1,4 @@
 {
-
   "item.smokemod.cigarette": "Сигарета",
   "item.smokemod.filtered_cigarette": "Сигарета с фильтром",
   "item.smokemod.cured_joint": "Косяк из выдержанных соцветий",
@@ -41,6 +40,9 @@
   "block.smokemod.cookpot_frame": "Металлическая рама",
   "item.smokemod.refined_opium": "Очищенный опиум",
   "item.smokemod.opium": "Опиум",
+  "item.smokemod.refined_dream_opium": "Очищенный сонный опиум",
+  "item.smokemod.dream_opium": "Сонный опиум",
+  "item.smokemod.dream_opium_pipe": "Трубка с сонным опиумом",
   "gui.smokemod.cookpot.inputs": "Ингредиенты",
   "gui.smokemod.cookpot.water_count": "%s / 3",
   "gui.smokemod.cookpot.progress": "%s%%",
@@ -54,5 +56,8 @@
   "gui.smokemod.cookpot.hint.calcite": "1 блок кальцита на порцию",
   "gui.smokemod.cookpot.hint.coal": "4 угля или 4 древесных угля на порцию",
   "gui.smokemod.cookpot.hint.raw": "1 сырой опиум на порцию",
-  "gui.smokemod.cookpot.hint.result": "Готовый предмет; игровая варка — 60 секунд"
+  "gui.smokemod.cookpot.hint.result": "Готовый предмет; игровая варка — 60 секунд",
+  "item.smokemod.cigar": "Сигара",
+  "item.smokemod.cigar_butt": "Окурок сигары",
+  "tooltip.smokemod.cigar.puffs": "Осталось затяжек: %s"
 }

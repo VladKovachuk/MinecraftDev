@@ -29,10 +29,12 @@ public class EffectManager {
     public enum EffectType {
         DESATURATION,  // Серость мира
         OPIUM,
+        DREAM,
         BLUR,          // Размытие
         DISTORTION,    // Искажение
         JOINT,         // Насыщенность, инерция камеры и motion blur
-        CURED_JOINT     // Плавное раскачивание и дыхание изображения
+        CURED_JOINT,    // Плавное раскачивание и дыхание изображения
+        CIGAR_VINTAGE
     }
 
     /**

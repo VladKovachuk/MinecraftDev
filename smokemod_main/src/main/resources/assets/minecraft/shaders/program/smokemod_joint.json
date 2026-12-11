@@ -9,8 +9,11 @@
     { "name": "OutSize", "type": "float", "count": 2, "values": [1, 1] },
     { "name": "InSize", "type": "float", "count": 2, "values": [1, 1] },
     { "name": "Strength", "type": "float", "count": 1, "values": [0] },
+    { "name": "Vintage", "type": "float", "count": 1, "values": [0] },
+    { "name": "Dream", "type": "float", "count": 1, "values": [0] },
     { "name": "Opium", "type": "float", "count": 1, "values": [0] },
     { "name": "CuredStrength", "type": "float", "count": 1, "values": [0] },
+    { "name": "Withdrawal", "type": "float", "count": 1, "values": [0] },
     { "name": "EffectTime", "type": "float", "count": 1, "values": [0] }
   ]
 }

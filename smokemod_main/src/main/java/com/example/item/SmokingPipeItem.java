@@ -1,6 +1,7 @@
 package com.example.item;
 
 import com.example.ExampleMod;
+import com.example.nicotine.DrugCraving;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
@@ -19,6 +20,7 @@ import java.util.List;
 
 /** Five completed puffs consume the filling, never the reusable pipe. */
 public class SmokingPipeItem extends CigaretteItem {
+    private static final int PASSIVE_SMOKE_INTERVAL = 60;
     private final boolean filled;
 
     public SmokingPipeItem(Settings settings, boolean filled) {
@@ -49,8 +51,10 @@ public class SmokingPipeItem extends CigaretteItem {
         world.playSound(null, player.getBlockPos(), ExampleMod.SOUND_EXHALATION,
                 SoundCategory.PLAYERS, 1.0f, 0.85f);
         ExhalationManager.startDenseExhalation(player);
-        com.example.effects.EffectManager.addEffect(player, com.example.effects.EffectManager.EffectType.OPIUM,
-                0.95f, 1f, 0.16f, 0.01f);
+        boolean dream = stack.isOf(ExampleMod.DREAM_OPIUM_PIPE);
+        com.example.effects.EffectManager.addEffect(player, dream ? com.example.effects.EffectManager.EffectType.DREAM
+                : com.example.effects.EffectManager.EffectType.OPIUM, 0.95f, 1f, dream ? 0.08f : 0.16f, dream ? 0.006f : 0.01f);
+        DrugCraving.addPuff(player, 30);
         player.getItemCooldownManager().set(this, 20);
         if (!player.getAbilities().creativeMode) {
             int used = stack.getDamage() + 1;
@@ -71,17 +75,25 @@ public class SmokingPipeItem extends CigaretteItem {
     @Override
     public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
         if (!filled || !(world instanceof net.minecraft.server.world.ServerWorld serverWorld) || !(entity instanceof LivingEntity living)
-                || living.age % 160 != 0) return;
+                || living.age % PASSIVE_SMOKE_INTERVAL != 0) return;
         boolean head = living.getEquippedStack(EquipmentSlot.HEAD) == stack;
         boolean main = living.getMainHandStack() == stack;
         boolean off = living.getOffHandStack() == stack;
         if (!head && !main && !off) return;
-        Vec3d forward = Vec3d.fromPolar(head ? living.getPitch() : 0, living.getHeadYaw());
+        Vec3d forward = Vec3d.fromPolar(head ? living.getPitch() : 0, living.getHeadYaw()).normalize();
         Vec3d right = Vec3d.fromPolar(0, living.getHeadYaw() - 90);
-        double side = head ? -0.15 : (main == (living.getMainArm() == net.minecraft.util.Arm.RIGHT) ? 0.28 : -0.28);
-        Vec3d pos = living.getPos().add(0, head ? living.getStandingEyeHeight() - 0.28 : living.getHeight() * 0.62, 0)
-                .add(forward.multiply(head ? 0.55 : 0.4)).add(right.multiply(side));
-        serverWorld.spawnParticles(ParticleTypes.SMOKE, pos.x, pos.y, pos.z,
+        boolean rightHand = main == (living.getMainArm() == net.minecraft.util.Arm.RIGHT);
+        Vec3d pos;
+        if (head) {
+            // The bowl sits forward and to the right of the mouth in the HEAD display transform.
+            pos = living.getEyePos().add(forward.multiply(0.52)).add(right.multiply(-0.34)).add(0, 0.08, 0);
+        } else {
+            // Approximate the third-person hand and then move toward the bowl at the end of the pipe.
+            double side = rightHand ? -0.48 : 0.48;
+            pos = living.getPos().add(0, living.getHeight() * 0.72, 0)
+                    .add(forward.multiply(0.58)).add(right.multiply(side)).add(0, 0.08, 0);
+        }
+        serverWorld.spawnParticles(ExampleMod.PIPE_SMOKE, pos.x, pos.y, pos.z,
                 0, 0, 0.01, 0, 1.0);
     }
 

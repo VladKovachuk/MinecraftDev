@@ -30,6 +30,9 @@ public class CookpotScreenHandler extends ScreenHandler {
             final int slot = i;
             addSlot(new Slot(inventory, i, positions[i][0], positions[i][1]) {
                 @Override public boolean canInsert(ItemStack stack) { return CookpotBlockEntity.accepts(slot, stack); }
+                @Override public int getMaxItemCount(ItemStack stack) {
+                    return slot == CookpotBlockEntity.OUTPUT && stack.isOf(ExampleMod.REFINED_OPIUM) ? 1 : super.getMaxItemCount(stack);
+                }
             });
         }
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++)

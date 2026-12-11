@@ -16,11 +16,15 @@
 | `src/main/java/com/example/item/CigaretteItem.java` | Общая механика сигареты/джоинта и параметры серости. |
 | `src/main/java/com/example/item/FilteredCigaretteItem.java` | Сигарета с фильтром без серости. |
 | `src/main/java/com/example/item/JointItem.java` | Подкласс общей сигаретной механики. |
+| `src/main/java/com/example/item/CuredJointItem.java` | Выдержанный джоинт с отдельным визуальным эффектом. |
+| `src/main/java/com/example/item/SmokingPipeItem.java` | Пустая/заполненная трубка, пять затяжек, экипировка на голову и редкий дым. |
 | `src/main/java/com/example/item/ExhalationManager.java` | Продолжительный выдох дыма. |
 | `src/main/java/com/example/nicotine/NicotineManager.java` | Никотин, убывание, урон и синхронизация. |
 | `src/main/java/com/example/nicotine/NicotineState.java` | Сохранение никотина в данных мира. |
 | `src/main/java/com/example/effects/EffectManager.java` | Серверное состояние визуальных эффектов и пакеты `effect_sync`/`effect_clear`. |
-| `src/client/java/com/example/shader/ShaderManager.java` | Загрузка, плавное обновление и рендер серости. |
+| `src/client/java/com/example/shader/ShaderManager.java` | Загрузка и плавное обновление серости, эффектов джоинтов и опиума. |
+| `src/client/java/com/example/shader/JointEffectRenderer.java` | Пост-эффекты джоинтов и передача интенсивности опиума в общую цепочку. |
+| `src/client/java/com/example/shader/OpiumWorldEffect.java` | Uniform-переменные core shaders и локальные галлюцинации опиумного трипа. |
 
 ## Табак и worldgen
 
@@ -52,6 +56,10 @@
 | `src/main/resources/assets/smokemod/textures/item/` | Текстуры предметов; `cigarette_filter.png` пока имеет модель, но предмет не зарегистрирован. |
 | `src/main/resources/assets/smokemod/shaders/post/desaturation.json` | Цепочка пост-эффекта. |
 | `src/main/resources/assets/minecraft/shaders/program/smokemod_desaturation.*` | Программа и fragment shader. |
+| `src/main/resources/assets/minecraft/shaders/program/smokemod_joint.*` | Пост-эффект джоинтов и клиентская часть опиумного эффекта. |
+| `src/main/resources/assets/minecraft/shaders/core/rendertype_*` | Деформация и цветовая пульсация блоков при опиумном трипе. |
+| `src/main/resources/assets/smokemod/models/item/{smoking_pipe,opium_pipe}.json` | Пустая и заполненная модели трубки. |
+| `src/main/resources/data/smokemod/recipes/opium_pipe.json` | Заправка пустой трубки опиумом. |
 | `src/main/resources/assets/smokemod/lang/en_us.json` | Английские отображаемые имена. |
 | `src/main/resources/fabric.mod.json` | Метаданные и entrypoints. |
 

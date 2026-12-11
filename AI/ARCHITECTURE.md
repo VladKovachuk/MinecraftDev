@@ -27,6 +27,8 @@ smokemod_main/src/main/java/com/example/
 │   ├── CigaretteItem.java
 │   ├── FilteredCigaretteItem.java
 │   ├── JointItem.java
+│   ├── CuredJointItem.java
+│   ├── SmokingPipeItem.java
 │   └── ExhalationManager.java
 ├── nicotine/{NicotineManager,NicotineState}.java
 └── effects/EffectManager.java
@@ -36,6 +38,7 @@ smokemod_main/src/client/java/com/example/
 ├── screen/DryingTableScreen.java
 ├── client/render/DryingTableBlockEntityRenderer.java
 ├── shader/ShaderManager.java
+├── shader/{JointEffectRenderer,OpiumWorldEffect}.java
 ├── particle/CigaretteCloudParticle.java
 └── mixin/client/{GameRendererMixin,PostEffectProcessorAccessor}.java
 ```
@@ -53,6 +56,24 @@ CigaretteItem.finishUsing
 ```
 
 `FilteredCigaretteItem` переопределяет дозу и максимум серости в `0.0f`, сохраняя общую механику родительского класса.
+
+## Поток опиумной трубки
+
+```text
+smoking_pipe + opium → recipe/opium_pipe
+→ SmokingPipeItem.use (таймер затяжки без разворота модели в руке)
+→ SmokingPipeItem.finishUsing
+   ├── расходует 1 из 5 зарядов
+   ├── ExhalationManager.startDenseExhalation → густой серый дым
+   └── EffectManager.addEffect(OPIUM)
+       └── effect_sync → ShaderManager/FadingEffect
+           ├── core shaders rendertype_* → цвет и пульсация геометрии мира
+           └── OpiumWorldEffect → локальные галлюцинации блоков и мобов
+```
+
+`SmokingPipeItem.inventoryTick` создаёт одно небольшое облачко дыма примерно раз в 8 секунд, если заполненная трубка находится в руке или слоте головы. После пятой затяжки предмет заменяется на `smoking_pipe`.
+
+Галлюцинации существуют только на клиенте и не добавляются в серверный мир. Они не имеют коллизии, ИИ, дропа и игрового урона.
 
 ## Поток выращивания
 
@@ -96,6 +117,8 @@ BlockEntity содержит 10 слотов для совместимости �
 `PostEffectProcessor` собирает путь программы через одноаргументный `Identifier`, поэтому программа и GLSL размещены в `assets/minecraft/shaders/program/` с уникальным префиксом `smokemod_`. JSON цепочки может оставаться в namespace `smokemod`.
 
 В JSON следует объявлять только реально используемые GLSL uniform-переменные: компилятор удаляет неиспользуемые uniform, после чего загрузчик падает с `Uniform 'X' does not exist`.
+
+Опиумный эффект также заменяет vanilla core shaders `rendertype_solid`, `rendertype_cutout`, `rendertype_cutout_mipped` и `rendertype_translucent`. Uniform-переменные `Opium`, `TripTime` и `CameraPosition` обновляются через `OpiumWorldEffect`, чтобы деформация и цветовые волны были привязаны к блокам мира.
 
 ## Каннабис (2026-09-07)
 

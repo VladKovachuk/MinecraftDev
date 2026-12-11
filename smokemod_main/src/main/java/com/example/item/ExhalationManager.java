@@ -41,6 +41,13 @@ public class ExhalationManager {
         ACTIVE_TASKS.add(task);
     }
 
+    public static void startCigarExhalation(ServerPlayerEntity player) {
+        ACTIVE_TASKS.removeIf(task -> task.player == player);
+        ExhalationTask task = new ExhalationTask(player, 25);
+        task.particlesPerTick = 2;
+        ACTIVE_TASKS.add(task);
+    }
+
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             Iterator<ExhalationTask> iterator = ACTIVE_TASKS.iterator();

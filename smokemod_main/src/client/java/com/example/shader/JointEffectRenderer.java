@@ -1,6 +1,7 @@
 package com.example.shader;
 
 import com.example.ExampleMod;
+import com.example.ExampleModClient;
 import com.example.mixin.client.PostEffectProcessorAccessor;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.PostEffectProcessor;
@@ -30,8 +31,11 @@ public final class JointEffectRenderer {
     private float lastPitch;
     private float seconds;
     private float animationSeconds;
+    private float withdrawalStrength;
     private long lastMouseNanos;
 
+    final FadingEffect vintage = new FadingEffect(0.22f, 0.018f);
+    final FadingEffect dream = new FadingEffect(0.08f, 0.006f);
     private final FadingEffect opium;
 
     public JointEffectRenderer(FadingEffect strength, FadingEffect curedStrength, FadingEffect opium) {
@@ -55,6 +59,7 @@ public final class JointEffectRenderer {
 
     public void update(float seconds) {
         this.seconds = seconds;
+        withdrawalStrength = ExampleModClient.getWithdrawalStrength();
         if (lastWorld != client.world || lastPlayer != client.player || lastPerspective != client.options.getPerspective()) {
             resetMotion();
             lastWorld = client.world;
@@ -62,7 +67,7 @@ public final class JointEffectRenderer {
             lastPerspective = client.options.getPerspective();
         }
         if (!canControlCamera()) resetMotion();
-        if (Math.max(combinedStrength(), opium.value()) > 0.001f) animationSeconds += seconds;
+        if (Math.max(Math.max(combinedStrength(), opium.value()), Math.max(withdrawalStrength, Math.max(dream.value(), vintage.value()))) > 0.001f) animationSeconds += seconds;
         else {
             animationSeconds = 0.0f;
             resetMotion();
@@ -93,7 +98,8 @@ public final class JointEffectRenderer {
 
     public void render(float tickDelta) {
         if (processor == null || client.world == null || client.player == null
-                || !client.player.isAlive() || Math.max(combinedStrength(), opium.value()) <= 0.001f) {
+                || !client.player.isAlive()
+                || Math.max(Math.max(combinedStrength(), opium.value()), Math.max(withdrawalStrength, Math.max(dream.value(), vintage.value()))) <= 0.001f) {
             historyValid = false;
             return;
         }
@@ -127,7 +133,10 @@ public final class JointEffectRenderer {
                 ? (float) Math.pow(0.3f * value * motion, seconds * 60.0f) : 0.0f;
         ShaderManager.setUniform(processor, "Strength", value);
         ShaderManager.setUniform(processor, "Opium", opium.value());
+        ShaderManager.setUniform(processor, "Vintage", vintage.value());
+        ShaderManager.setUniform(processor, "Dream", dream.value());
         ShaderManager.setUniform(processor, "CuredStrength", curedStrength.value());
+        ShaderManager.setUniform(processor, "Withdrawal", withdrawalStrength);
         ShaderManager.setUniform(processor, "EffectTime", animationSeconds);
         ShaderManager.setUniform(processor, "HistoryWeight", Math.min(0.96f, historyWeight));
         for (var pass : ((PostEffectProcessorAccessor) processor).getPasses()) {
@@ -152,6 +161,7 @@ public final class JointEffectRenderer {
     }
 
     public void reset() {
+        withdrawalStrength = 0.0f;
         resetMotion();
         lastWorld = null;
         lastPlayer = null;

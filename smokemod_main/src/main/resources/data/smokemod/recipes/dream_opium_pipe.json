@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "smokemod:smoking_pipe"
+    },
+    {
+      "item": "smokemod:dream_opium"
+    }
+  ],
+  "result": {
+    "item": "smokemod:dream_opium_pipe"
+  }
+}

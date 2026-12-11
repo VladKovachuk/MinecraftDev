@@ -33,7 +33,7 @@ public class NicotineManager {
 	/** Пополнение за одну затяжку обычной сигареты (по умолчанию 20) */
 	public static final int ADD_PER_PUFF = 20;
 	/** Период убывания: 20 тиков = 1 секунд. СТАНДАРТ 120 ТИКОВ = 6 СЕКУНД */
-	public static final int DECAY_PERIOD_TICKS = 120;
+	public static final int DECAY_PERIOD_TICKS = 2000;
 	/** Период урона: 40 тиков = 2 секунды */
 	public static final int DAMAGE_PERIOD_TICKS = 40;
 
@@ -49,6 +49,7 @@ public class NicotineManager {
 			if (tickCounter >= DECAY_PERIOD_TICKS) {
 				tickCounter = 0;
 				for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+					if (!NicotineState.getServerState(server).isActivated(player.getUuid())) continue;
 					int level = getLevel(player);
 					if (level > MIN) {
 						setLevel(player, level - 1);
@@ -63,6 +64,7 @@ public class NicotineManager {
 				for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
 					if (player.isCreative() || player.isSpectator())
 						continue;
+					if (!NicotineState.getServerState(server).isActivated(player.getUuid())) continue;
 					int level = getLevel(player);
 					if (level <= MIN) {
 						player.damage(player.getWorld().getDamageSources().wither(), 1.0f); // урон от Wither
@@ -94,6 +96,8 @@ public class NicotineManager {
 	 *               сигареты)
 	 */
 	public static void addNicotine(ServerPlayerEntity player, int amount) {
+		if (amount <= 0) return;
+		NicotineState.getServerState(player.getServer()).activate(player.getUuid());
 		int current = getLevel(player);
 		setLevel(player, current + amount);
 		syncToClient(player);

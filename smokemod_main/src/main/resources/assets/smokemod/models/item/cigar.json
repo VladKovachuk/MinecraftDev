@@ -1,0 +1,29 @@
+{
+  "parent": "smokemod:item/cigar_stage_1",
+  "overrides": [
+    {
+      "predicate": {
+        "smokemod:cigar_stage": 0.2
+      },
+      "model": "smokemod:item/cigar_stage_2"
+    },
+    {
+      "predicate": {
+        "smokemod:cigar_stage": 0.3
+      },
+      "model": "smokemod:item/cigar_stage_3"
+    },
+    {
+      "predicate": {
+        "smokemod:cigar_stage": 0.4
+      },
+      "model": "smokemod:item/cigar_stage_4"
+    },
+    {
+      "predicate": {
+        "smokemod:cigar_stage": 0.5
+      },
+      "model": "smokemod:item/cigar_stage_5"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 package com.example.item;
 
 import com.example.effects.EffectManager;
+import com.example.nicotine.DrugCraving;
 import net.minecraft.server.network.ServerPlayerEntity;
 
 /**
@@ -19,8 +20,12 @@ public class JointItem extends CigaretteItem {
 	}
 
 	@Override
+	protected int getNicotineAmount() { return 0; }
+
+	@Override
 	protected void applySmokingEffect(ServerPlayerEntity player) {
 		EffectManager.addEffect(player, EffectManager.EffectType.JOINT,
 				EFFECT_PER_PUFF, EFFECT_MAX, EFFECT_FADE_IN, EFFECT_FADE_OUT);
+		DrugCraving.addPuff(player, 20);
 	}
 }

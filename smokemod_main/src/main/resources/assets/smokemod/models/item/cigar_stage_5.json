@@ -1,0 +1,232 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "smokemod:item/cigar",
+		"particle": "smokemod:item/cigar"
+	},
+	"elements": [
+		{
+			"name": "Tobacco wrapper",
+			"from": [2, 7.25, 6.75],
+			"to": [6.1, 8.75, 9.25],
+			"faces": {
+				"north": {"uv": [0, 6, 2.73333, 8], "texture": "#0"},
+				"east": {"uv": [0, 10.6, 3, 12.4], "texture": "#0"},
+				"south": {"uv": [0, 2, 2.73333, 4], "texture": "#0"},
+				"west": {"uv": [0, 10.6, 3, 12.4], "texture": "#0"},
+				"up": {"uv": [0, 0, 2.73333, 2], "texture": "#0"},
+				"down": {"uv": [0, 4, 2.73333, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Upper rounded edge",
+			"from": [2, 8.75, 7.25],
+			"to": [6.1, 9.25, 8.75],
+			"faces": {
+				"north": {"uv": [0, 6, 2.73333, 8], "texture": "#0"},
+				"east": {"uv": [0.6, 10, 2.4, 10.6], "texture": "#0"},
+				"south": {"uv": [0, 2, 2.73333, 4], "texture": "#0"},
+				"west": {"uv": [0.6, 10, 2.4, 10.6], "texture": "#0"},
+				"up": {"uv": [0, 0, 2.73333, 2], "texture": "#0"},
+				"down": {"uv": [0, 4, 2.73333, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Lower rounded edge",
+			"from": [2, 6.75, 7.25],
+			"to": [6.1, 7.25, 8.75],
+			"faces": {
+				"north": {"uv": [0, 6, 2.73333, 8], "texture": "#0"},
+				"east": {"uv": [0.6, 12.4, 2.4, 13], "texture": "#0"},
+				"south": {"uv": [0, 2, 2.73333, 4], "texture": "#0"},
+				"west": {"uv": [0.6, 12.4, 2.4, 13], "texture": "#0"},
+				"up": {"uv": [0, 0, 2.73333, 2], "texture": "#0"},
+				"down": {"uv": [0, 4, 2.73333, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Rounded mouth cap",
+			"from": [1.5, 7.25, 7.25],
+			"to": [2, 8.75, 8.75],
+			"faces": {
+				"north": {"uv": [0, 6, 8, 8], "texture": "#0"},
+				"east": {"uv": [0.6, 10.6, 2.4, 12.4], "texture": "#0"},
+				"south": {"uv": [0, 2, 8, 4], "texture": "#0"},
+				"west": {"uv": [0.6, 10.6, 2.4, 12.4], "texture": "#0"},
+				"up": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"down": {"uv": [0, 4, 8, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Paper band",
+			"from": [4, 7.1875, 6.6875],
+			"to": [6, 8.8125, 9.3125],
+			"faces": {
+				"north": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"east": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"south": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"west": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"up": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"down": {"uv": [5, 10, 7, 11.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Paper band top",
+			"from": [4, 8.8125, 7.1875],
+			"to": [6, 9.3125, 8.8125],
+			"faces": {
+				"north": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"east": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"south": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"west": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"up": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"down": {"uv": [5, 10, 7, 11.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Paper band bottom",
+			"from": [4, 6.6875, 7.1875],
+			"to": [6, 7.1875, 8.8125],
+			"faces": {
+				"north": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"east": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"south": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"west": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"up": {"uv": [5, 10, 7, 11.5], "texture": "#0"},
+				"down": {"uv": [5, 10, 7, 11.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Charred wrapper 1",
+			"from": [6.1, 7.25, 6.75],
+			"to": [6.4, 8.75, 9.25],
+			"faces": {
+				"north": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"east": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"south": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"west": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"up": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"down": {"uv": [10, 9, 14, 11], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Charred wrapper 2",
+			"from": [6.1, 8.75, 7.25],
+			"to": [6.4, 9.25, 8.75],
+			"faces": {
+				"north": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"east": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"south": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"west": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"up": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"down": {"uv": [10, 9, 14, 11], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Charred wrapper 3",
+			"from": [6.1, 6.75, 7.25],
+			"to": [6.4, 7.25, 8.75],
+			"faces": {
+				"north": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"east": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"south": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"west": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"up": {"uv": [10, 9, 14, 11], "texture": "#0"},
+				"down": {"uv": [10, 9, 14, 11], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Ash and embers 1",
+			"from": [6.4, 7.25, 6.75],
+			"to": [8.4, 8.75, 9.25],
+			"faces": {
+				"north": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"east": {"uv": [10, 4.8, 14, 7.2], "texture": "#0"},
+				"south": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"west": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"up": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"down": {"uv": [10, 0, 14, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Ash and embers 2",
+			"from": [6.4, 8.75, 7.25],
+			"to": [8.4, 9.25, 8.75],
+			"faces": {
+				"north": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"east": {"uv": [10.8, 4, 13.2, 4.8], "texture": "#0"},
+				"south": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"west": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"up": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"down": {"uv": [10, 0, 14, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Ash and embers 3",
+			"from": [6.4, 6.75, 7.25],
+			"to": [8.4, 7.25, 8.75],
+			"faces": {
+				"north": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"east": {"uv": [10.8, 7.2, 13.2, 8], "texture": "#0"},
+				"south": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"west": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"up": {"uv": [10, 0, 14, 4], "texture": "#0"},
+				"down": {"uv": [10, 0, 14, 4], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [-12, 74, 0],
+			"translation": [-0.18, -0.25, -1.25],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [-12, 74, -180],
+			"translation": [-0.18, -0.25, -1.25],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_righthand": {
+			"rotation": [32, 52, -12],
+			"translation": [-3.75, 2.75, 1],
+			"scale": [0.65, 0.65, 0.65]
+		},
+		"firstperson_lefthand": {
+			"rotation": [51, 54, 146],
+			"translation": [-3.75, 2.75, 1],
+			"scale": [0.65, 0.65, 0.65]
+		},
+		"ground": {
+			"translation": [0, 2, 0],
+			"scale": [0.7, 0.7, 0.7]
+		},
+		"gui": {
+			"rotation": [136, 18, 46],
+			"translation": [2.5, -1.25, 0],
+			"scale": [1.2, 1.2, 1.2]
+		},
+		"head": {
+			"rotation": [5, 63, 0],
+			"translation": [2.75, -3.75, -8.75],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"fixed": {
+			"translation": [3, 0, 0]
+		},
+		"on_shelf": {
+			"rotation": [0, 0, 90],
+			"scale": [2, 2, 2]
+		}
+	},
+	"groups": [
+		{
+			"name": "Cigar stage 5",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+		}
+	]
+}

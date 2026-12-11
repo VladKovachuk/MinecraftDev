@@ -41,6 +41,9 @@
   "block.smokemod.cookpot_frame": "Metal Cookpot Frame",
   "item.smokemod.refined_opium": "Refined Opium",
   "item.smokemod.opium": "Opium",
+  "item.smokemod.refined_dream_opium": "Refined Dream Opium",
+  "item.smokemod.dream_opium": "Dream Opium",
+  "item.smokemod.dream_opium_pipe": "Dream Opium Pipe",
   "gui.smokemod.cookpot.inputs": "Ingredients",
   "gui.smokemod.cookpot.water_count": "%s / 3",
   "gui.smokemod.cookpot.progress": "%s%%",
@@ -54,5 +57,8 @@
   "gui.smokemod.cookpot.hint.calcite": "1 vanilla calcite block per batch",
   "gui.smokemod.cookpot.hint.coal": "4 coal or 4 charcoal per batch",
   "gui.smokemod.cookpot.hint.raw": "1 raw opium per batch",
-  "gui.smokemod.cookpot.hint.result": "Refined opium output (60 seconds per batch)"
+  "gui.smokemod.cookpot.hint.result": "Refined opium output (60 seconds per batch)",
+  "item.smokemod.cigar": "Cigar",
+  "item.smokemod.cigar_butt": "Cigar Butt",
+  "tooltip.smokemod.cigar.puffs": "Puffs remaining: %s"
 }

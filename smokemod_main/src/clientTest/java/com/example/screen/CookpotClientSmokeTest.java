@@ -71,7 +71,7 @@ public final class CookpotClientSmokeTest implements ClientModInitializer {
             PlayerInventory player = new PlayerInventory(null);
             CookpotScreenHandler handler = new CookpotScreenHandler(0, player, inventory, data);
             check(handler.slots.get(5).x == 80 && handler.slots.get(5).y == 36, "Output must be in the pot centre");
-            check(!handler.slots.get(5).canInsert(new ItemStack(ExampleMod.REFINED_OPIUM)), "Output must reject insertion");
+            check(handler.slots.get(5).canInsert(new ItemStack(ExampleMod.REFINED_OPIUM)), "Center must accept refined opium");
             inventory.setStack(5, new ItemStack(ExampleMod.REFINED_OPIUM, 2));
             check(handler.slots.get(5).takeStack(1).isOf(ExampleMod.REFINED_OPIUM)
                     && inventory.getStack(5).getCount() == 1, "Centre slot must allow collecting the result");

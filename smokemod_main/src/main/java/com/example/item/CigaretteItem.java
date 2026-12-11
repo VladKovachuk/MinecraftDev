@@ -39,6 +39,8 @@ public class CigaretteItem extends Item implements Equipment {
 				getDesatPuffAmount(), getDesatMax(), getDesatFadeIn(), getDesatFadeOut());
 	}
 
+	protected float getInhalePitch() { return 1.0f; }
+
 	public CigaretteItem(Settings settings) {
 
 		super(settings);
@@ -80,7 +82,7 @@ public class CigaretteItem extends Item implements Equipment {
 		// синхронизации)
 		if (!world.isClient) {
 			world.playSound(null, user.getBlockPos(),
-					ExampleMod.SOUND_CIGARETTE, SoundCategory.PLAYERS, 1.0f, 1.0f);
+					ExampleMod.SOUND_CIGARETTE, SoundCategory.PLAYERS, 1.0f, getInhalePitch());
 		}
 
 		// Начинаем использование предмета (анимация натягивания)

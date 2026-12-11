@@ -6,7 +6,8 @@
 		"ExampleClientMixin",
 		"PostEffectProcessorAccessor",
 		"GameRendererMixin",
-		"MouseMixin"
+		"MouseMixin",
+		"WithdrawalJumpInvoker"
 	],
 	"injectors": {
 		"defaultRequire": 1

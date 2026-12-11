@@ -72,25 +72,34 @@ public class CookpotBlockEntity extends BlockEntity implements Inventory, NamedS
         BlockState state = world.getBlockState(pos);
         if (!state.isOf(ExampleMod.COOKPOT)) return;
         BlockState next = state.with(CookpotBlock.WATER_LEVEL, water).with(CookpotBlock.LIT, status == COOKING)
-                .with(CookpotBlock.FINISHED, items.get(OUTPUT).isOf(ExampleMod.REFINED_OPIUM));
+.with(CookpotBlock.FINISHED, items.get(OUTPUT).isOf(ExampleMod.REFINED_OPIUM) || items.get(OUTPUT).isOf(ExampleMod.REFINED_DREAM_OPIUM));
         if (state != next) world.setBlockState(pos, next, 3);
     }
     public static boolean accepts(int slot, ItemStack stack) {
         return switch (slot) {
             case WATER_INPUT -> stack.isOf(Items.WATER_BUCKET);
-            case CALCITE -> stack.isOf(Items.CALCITE);
-            case COAL -> stack.isOf(Items.COAL) || stack.isOf(Items.CHARCOAL);
-            case RAW -> stack.isOf(ExampleMod.RAW_OPIUM);
+            case CALCITE -> stack.isOf(Items.CALCITE) || stack.isOf(Items.BONE_MEAL);
+            case COAL -> stack.isOf(Items.COAL) || stack.isOf(Items.CHARCOAL) || stack.isOf(Items.SUGAR);
+            case RAW -> stack.isOf(ExampleMod.RAW_OPIUM) || stack.isOf(Items.PAPER);
+            case OUTPUT -> stack.isOf(ExampleMod.REFINED_OPIUM);
             default -> false;
         };
     }
     private boolean hasIngredients() {
-        return accepts(CALCITE, items.get(CALCITE)) && accepts(COAL, items.get(COAL))
-                && items.get(COAL).getCount() >= COAL_PER_BATCH && accepts(RAW, items.get(RAW));
+        if (dreamBatch()) return true;
+        return items.get(CALCITE).isOf(Items.CALCITE)
+                && (items.get(COAL).isOf(Items.COAL) || items.get(COAL).isOf(Items.CHARCOAL))
+                && items.get(COAL).getCount() >= COAL_PER_BATCH && items.get(RAW).isOf(ExampleMod.RAW_OPIUM);
+    }
+    private boolean dreamBatch() {
+        return items.get(OUTPUT).isOf(ExampleMod.REFINED_OPIUM) && items.get(OUTPUT).getCount() == 1
+                && items.get(CALCITE).isOf(Items.BONE_MEAL) && items.get(CALCITE).getCount() >= 4
+                && items.get(COAL).isOf(Items.SUGAR) && items.get(COAL).getCount() >= 3
+                && items.get(RAW).isOf(Items.PAPER) && items.get(RAW).getCount() >= 3;
     }
     private boolean canOutput() {
         ItemStack result = items.get(OUTPUT);
-        return result.isEmpty() || (ItemStack.canCombine(result, new ItemStack(ExampleMod.REFINED_OPIUM))
+        return dreamBatch() || result.isEmpty() || (ItemStack.canCombine(result, new ItemStack(ExampleMod.REFINED_OPIUM))
                 && result.getCount() < result.getMaxCount());
     }
     void tickCooking(boolean heated) {
@@ -110,10 +119,12 @@ public class CookpotBlockEntity extends BlockEntity implements Inventory, NamedS
                 : !canOutput() ? OUTPUT_FULL : COOKING;
         if (status == COOKING && ++progress >= COOK_TICKS) {
             // Commit the entire batch atomically; a full output never consumes ingredients.
-            items.get(CALCITE).decrement(1);
-            items.get(COAL).decrement(COAL_PER_BATCH);
-            items.get(RAW).decrement(1);
-            if (items.get(OUTPUT).isEmpty()) items.set(OUTPUT, new ItemStack(ExampleMod.REFINED_OPIUM));
+            boolean dream = dreamBatch();
+            items.get(CALCITE).decrement(dream ? 4 : 1);
+            items.get(COAL).decrement(dream ? 3 : COAL_PER_BATCH);
+            items.get(RAW).decrement(dream ? 3 : 1);
+            if (dream) items.set(OUTPUT, new ItemStack(ExampleMod.REFINED_DREAM_OPIUM));
+            else if (items.get(OUTPUT).isEmpty()) items.set(OUTPUT, new ItemStack(ExampleMod.REFINED_OPIUM));
             else items.get(OUTPUT).increment(1);
             water -= WATER_CAPACITY;
             progress = 0;
